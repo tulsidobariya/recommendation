@@ -17,6 +17,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -66,3 +67,10 @@ LOGOUT_REDIRECT_URL = "home"
 RECOM_MODEL_PATH = BASE_DIR / "recom_model.pkl"
 # 0 = only the ML model decides, 1 = only the user's search/view history decides
 PERSONALIZATION_WEIGHT = 0.6
+
+import os
+
+ALLOWED_HOSTS = [".onrender.com", "localhost", "127.0.0.1"]
+CSRF_TRUSTED_ORIGINS = ["https://*.onrender.com"]
+
+STATIC_ROOT = BASE_DIR / "staticfiles"
