@@ -1,0 +1,8 @@
+<a class="card" href="{% url 'product_detail' p.id %}">
+  <div class="thumb">{{ p.category|slice:":1" }}</div>
+  <div class="name">{{ p.name }}</div>
+  <div class="meta">{{ p.brand }} · {{ p.subcategory }}</div>
+  <div class="rating">★ {{ p.rating }}</div>
+  <div class="price">₹{{ p.price|floatformat:0 }}</div>
+  {% if p.score is not None and show_score %}<span class="badge">{{ p.score }}% match for you</span>{% endif %}
+</a>

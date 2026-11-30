@@ -1,0 +1,16 @@
+{% extends "store/base.html" %}
+{% block title %}{{ q }} - ShopSmart{% endblock %}
+{% block content %}
+<h2>Results for "{{ q }}"</h2>
+<div class="grid">
+  {% for p in results %}{% include "store/_card.html" with show_score=False %}{% empty %}
+    <p>No products found. Try a different word (e.g. a brand or category).</p>
+  {% endfor %}
+</div>
+{% if recs %}
+  <h2>{% if personalized %}Recommended based on your interests{% else %}You might also like{% endif %}</h2>
+  <div class="grid">
+    {% for p in recs %}{% include "store/_card.html" with show_score=personalized %}{% endfor %}
+  </div>
+{% endif %}
+{% endblock %}

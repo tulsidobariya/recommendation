@@ -1,0 +1,21 @@
+{% extends "store/base.html" %}
+{% block content %}
+{% if pref %}
+  <div class="meta" style="margin-bottom:8px">Your favourites:
+    {% for c in pref.categories %}<span class="pill">{{ c }}</span>{% endfor %}{% for b in pref.brands %}<span class="pill">{{ b }}</span>{% endfor %}
+    <a href="{% url 'preferences' %}">change</a>
+  </div>
+{% endif %}
+{% if recent %}
+  <div>Your recent searches:
+    {% for r in recent %}<a class="pill" href="{% url 'search' %}?q={{ r|urlencode }}">{{ r }}</a>{% endfor %}
+  </div>
+{% endif %}
+<h2>{% if personalized %}Recommended for you{% else %}Top picks{% endif %}</h2>
+{% if not user.is_authenticated %}<p class="meta">Sign in so we can personalise this page from your searches.</p>{% endif %}
+<div class="grid">
+  {% for p in recs %}{% include "store/_card.html" with show_score=personalized %}{% empty %}
+    <p>No products yet. Run <code>python manage.py seed_products</code>.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "store/base.html" %}
+{% block title %}Create account{% endblock %}
+{% block content %}
+<div class="box">
+  <h2 style="margin-top:0">Create account</h2>
+  <form method="post">{% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Sign up</button>
+  </form>
+</div>
+{% endblock %}

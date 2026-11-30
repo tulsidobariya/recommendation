@@ -1,0 +1,18 @@
+{% extends "store/base.html" %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block content %}
+<div class="card" style="flex-direction:row;gap:24px;flex-wrap:wrap">
+  <div class="thumb" style="width:260px;height:220px;font-size:80px">{{ product.category|slice:":1" }}</div>
+  <div style="flex:1;min-width:240px">
+    <h1 style="margin-top:0">{{ product.name }}</h1>
+    <div class="meta">{{ product.brand }} · {{ product.category }} › {{ product.subcategory }}</div>
+    <p class="rating">★ {{ product.rating }}</p>
+    <p class="price" style="font-size:28px">₹{{ product.price|floatformat:0 }}</p>
+    <button class="btn" type="button">Add to cart</button>
+  </div>
+</div>
+<h2>Customers also like</h2>
+<div class="grid">
+  {% for p in recs %}{% include "store/_card.html" with show_score=False %}{% endfor %}
+</div>
+{% endblock %}

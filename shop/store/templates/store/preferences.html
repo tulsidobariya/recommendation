@@ -1,0 +1,55 @@
+{% extends "store/base.html" %}
+{% block title %}Your preferences{% endblock %}
+{% block content %}
+<div class="box" style="max-width:560px">
+  <h2 style="margin-top:0">Hi {{ user.username }}, what do you like?</h2>
+  <p class="meta">Tick all that apply. Subcategories and brands narrow down as you choose.</p>
+  <form method="post">{% csrf_token %}
+    {{ form.non_field_errors }}
+    {% for field in form %}
+      <div class="fld">
+        {% if field.field.widget.input_type == "checkbox" and not field.field.choices %}
+          <label>{{ field }} {{ field.label }}</label>
+        {% else %}
+          <label><strong>{{ field.label }}</strong></label>
+          {{ field }}
+        {% endif %}
+        {{ field.errors }}
+      </div>
+    {% endfor %}
+    <button type="submit">Save and continue</button>
+  </form>
+</div>
+<style>
+  .fld { margin-bottom:14px; }
+  .box input[type=checkbox] { width:auto; margin:0 6px 0 0; }
+  .box div[id^="id_fav_"] { max-height:150px; overflow:auto; border:1px solid #8884; border-radius:6px; padding:6px 10px; }
+  .box div[id^="id_fav_"] label { display:block; font-weight:normal; }
+</style>
+{{ catalog|json_script:"catalog-data" }}
+<script>
+  var T = JSON.parse(document.getElementById("catalog-data").textContent).combos;
+  function boxes(n) { return Array.prototype.slice.call(document.querySelectorAll('input[name="' + n + '"]')); }
+  function checkedVals(n) { return boxes(n).filter(function (b) { return b.checked; }).map(function (b) { return b.value; }); }
+  function itemOf(b) { var l = b.closest("label"); return l.parentElement.id ? l : l.parentElement; }
+  function show(n, allowed) {
+    boxes(n).forEach(function (b) {
+      var ok = allowed === null || allowed.has(b.value);
+      itemOf(b).style.display = ok ? "" : "none";
+      if (!ok) b.checked = false;
+    });
+  }
+  function update() {
+    var cats = checkedVals("fav_category");
+    var inCat = T.filter(function (t) { return !cats.length || cats.indexOf(t.category) >= 0; });
+    show("fav_subcategory", cats.length ? new Set(inCat.map(function (t) { return t.subcategory; })) : null);
+    var subs = checkedVals("fav_subcategory");
+    var inSub = inCat.filter(function (t) { return !subs.length || subs.indexOf(t.subcategory) >= 0; });
+    show("fav_brand", (cats.length || subs.length) ? new Set(inSub.map(function (t) { return t.brand; })) : null);
+  }
+  ["fav_category", "fav_subcategory"].forEach(function (n) {
+    boxes(n).forEach(function (b) { b.addEventListener("change", update); });
+  });
+  update();
+</script>
+{% endblock %}

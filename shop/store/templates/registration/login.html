@@ -1,0 +1,12 @@
+{% extends "store/base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<div class="box">
+  <h2 style="margin-top:0">Sign in</h2>
+  <form method="post">{% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Sign in</button>
+  </form>
+  <p class="meta">New here? <a href="{% url 'signup' %}">Create an account</a></p>
+</div>
+{% endblock %}
