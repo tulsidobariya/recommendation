@@ -1,5 +1,5 @@
 from pathlib import Path
-
+import dj_database_url
 BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = "change-me-in-production"
 DEBUG = True
@@ -40,16 +40,15 @@ TEMPLATES = [{
 }]
 
 WSGI_APPLICATION = "shop_project.wsgi.application"
+
+
+SUPABASE_URL = "postgresql://postgres.[ref]:[password]@aws-0-[region].pooler.supabase.com:6543/postgres"
+
 DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.mysql",
-        "NAME": "per_rec",
-        "USER": "root",              # your MySQL user
-        "PASSWORD": "Tulsi@220",
-        "HOST": "localhost",
-        "PORT": "3306",
-        "OPTIONS": {"charset": "utf8mb4"},
-    }
+    "default": dj_database_url.config(
+        default=SUPABASE_URL,
+        conn_max_age=600
+    )
 }
 AUTH_PASSWORD_VALIDATORS = []
 LANGUAGE_CODE = "en-us"
