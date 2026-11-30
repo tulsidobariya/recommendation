@@ -1,7 +1,9 @@
-Django>=5.0
-scikit-learn==1.6.1
+Django>=5.2.8,<5.3
+scikit-learn
 joblib
 numpy
 pandas
+pymysql
+cryptography
 gunicorn
 whitenoise
