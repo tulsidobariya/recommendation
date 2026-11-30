@@ -42,12 +42,12 @@ TEMPLATES = [{
 WSGI_APPLICATION = "shop_project.wsgi.application"
 
 
-SUPABASE_URL = "postgresql://postgres.[ref]:[password]@aws-0-[region].pooler.supabase.com:6543/postgres"
+import dj_database_url
 
 DATABASES = {
     "default": dj_database_url.config(
-        default=SUPABASE_URL,
-        conn_max_age=600
+        default="sqlite:///" + str(BASE_DIR / "db.sqlite3"),
+        conn_max_age=600,
     )
 }
 AUTH_PASSWORD_VALIDATORS = []
