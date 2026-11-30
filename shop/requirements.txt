@@ -1,9 +1,10 @@
 Django>=5.2.8,<5.3
+dj-database-url
+psycopg2-binary
 scikit-learn
 joblib
 numpy
 pandas
-pymysql
 cryptography
 gunicorn
 whitenoise
