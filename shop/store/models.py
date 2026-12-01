@@ -14,7 +14,7 @@ class Product(models.Model):
     category = models.CharField(max_length=100, db_column="Category")
     subcategory = models.CharField(max_length=100, db_column="Subcategory")
     brand = models.CharField(max_length=100, db_column="brand")
-    price = models.FloatField(db_column="Price")
+    price = models.DecimalField(max_digits=10,db_column="Price")
     rating = models.FloatField(db_column="Product_Rating")
     sentiment_score = models.FloatField(db_column="sentiment_score")
 
