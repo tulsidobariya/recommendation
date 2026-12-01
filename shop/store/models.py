@@ -132,9 +132,8 @@ class SearchHistory(models.Model):
 
 
 class ProductView(models.Model):
-    """Every product page a logged-in user opens (a stronger signal than a search)."""
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="views")
-    product = models.IntegerField(db_column="product_id")
+    product = models.ForeignKey(Product, on_delete=models.CASCADE, db_constraint=False)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
