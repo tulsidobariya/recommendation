@@ -57,7 +57,7 @@ def signup(request):
     form = SignupForm(request.POST or None)
     if request.method == "POST" and form.is_valid():
         user = form.save()
-        get_link(user, age=form.cleaned_data["age",""], language=form.cleaned_data.get("language", ""),
+        get_link(user, age=form.cleaned_data["age"], language=form.cleaned_data.get("language", ""),
                  location=form.cleaned_data.get("location", ""))
         login(request, user)
         return redirect("preferences")
